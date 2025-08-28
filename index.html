@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特别的人</title>
+  <style>
+    body { 
+      margin: 0; padding: 0; 
+      display: flex; flex-direction: column; 
+      justify-content: center; align-items: center; 
+      height: 100vh; background: #fdfcf8; 
+      font-family: sans-serif; text-align: center;
+    }
+    img { max-width: 90%; border-radius: 10px; margin-bottom: 20px; }
+    button { 
+      padding: 12px 24px; font-size: 18px; 
+      border: none; border-radius: 6px; 
+      background: #ff7a7a; color: white; 
+    }
+  </style>
+</head>
+<body>
+  <h1>给你的一张照片</h1>
+  <img src="photo.jpg" alt="特别的人">
+  
+  <p>点击播放我的歌 🎵</p>
+  <button id="playBtn">▶ 播放</button>
+  <audio id="myAudio" src="sing.mp3" preload="auto"></audio>
+
+  <script>
+    var audio = document.getElementById("myAudio");
+    var btn = document.getElementById("playBtn");
+
+    btn.addEventListener("click", function() {
+      audio.play().catch(function() {
+        alert("请点击播放按钮播放音频");
+      });
+      btn.style.display = 'none'; // 播放后隐藏按钮
+    });
+  </script>
+</body>
+</html>
